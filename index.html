@@ -1,73 +1,482 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Curso de Excel: vídeos y apuntes descargables."><title>Curso de Excel</title>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Curso de Excel con vídeos explicativos y apuntes PDF descargables.">
+<title>Curso de Excel</title>
 <style>
-:root{--navy:#142b4a;--blue:#245b91;--orange:#f29a38;--paper:#f4f6f9;--ink:#243247}
-*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
-.hero{background:linear-gradient(120deg,#142b4a,#245b91);color:#fff;padding:48px 20px 42px;border-bottom:6px solid var(--orange)}
-.hero-inner,main{width:min(1120px,94%);margin:auto}.eyebrow{color:#ffd39e;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{margin:12px 0 0;font-size:clamp(2.2rem,5vw,3.6rem)}.hero p{max-width:650px;color:#e1eaf4;font-size:1.08rem;line-height:1.6}
-main{margin:36px auto 60px}.section-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding:15px 18px;background:var(--navy);color:#fff;border-left:6px solid var(--orange);border-radius:8px}
-.section-heading h2{margin:0;font-size:1.2rem;letter-spacing:.07em}.section-heading span{margin-left:auto;color:#d7e3f0;font-size:.88rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px #142b4a14;border:1px solid #e4e9ef}
-.thumb{display:block;position:relative;aspect-ratio:16/9;background:#dce4ed}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:#f29a38;color:#142b4a;font-size:1.25rem}
-.inside{padding:17px}.inside h3{margin:0 0 16px;font-size:1.08rem;line-height:1.35;min-height:2.7em}
-.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:750}
-.video{background:var(--blue);color:#fff}.pdf{background:#fff1df;color:#8a4b08;border:1px solid #f3d3ad}
+:root {
+  --navy:#172d4b; --blue:#245b91; --orange:#f29a38;
+  --paper:#f3f6fa; --ink:#253449; --muted:#69798c; --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.hero{background:linear-gradient(120deg,#142b4a 0%,#245b91 100%);color:#fff;padding:48px 20px 42px;border-bottom:6px solid var(--orange)}
+.hero-inner,main{width:min(1160px,94%);margin:0 auto}
+.eyebrow{display:inline-block;color:#ffd39e;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:12px 0 0;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05}
+.hero p{max-width:720px;margin:15px 0 0;color:#e1eaf4;font-size:1.08rem;line-height:1.6}
+main{padding:36px 0 60px}
+.course-section{margin:0 0 46px;scroll-margin-top:18px}
+.section-heading{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:16px 19px;color:#fff;border-radius:9px;box-shadow:0 4px 12px rgba(20,43,74,.10)}
+.section-heading h2{margin:0;font-size:1.2rem;letter-spacing:.07em}
+.section-heading span{margin-left:auto;color:rgba(255,255,255,.82);font-size:.88rem;white-space:nowrap}
+.basics .section-heading{background:#1d527e;border-left:6px solid #f29a38}
+.advanced .section-heading{background:#315c52;border-left:6px solid #e8b75b}
+.functions .section-heading{background:#584b83;border-left:6px solid #e9a1a1}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.video-card{min-width:0;background:var(--white);border:1px solid #e3e9f0;border-radius:12px;overflow:hidden;box-shadow:0 5px 18px rgba(20,43,74,.07);transition:transform .18s ease,box-shadow .18s ease}
+.video-card:hover{transform:translateY(-3px);box-shadow:0 9px 24px rgba(20,43,74,.13)}
+.thumbnail{display:block;position:relative;aspect-ratio:16/9;background:#dce4ed;overflow:hidden}
+.thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;display:grid;place-items:center;padding-left:3px;border-radius:50%;background:rgba(242,154,56,.96);color:#142b4a;font-size:1.25rem;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.card-body{padding:17px}
+.card-body h3{min-height:2.7em;margin:0 0 16px;font-size:1.06rem;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:.82rem;font-weight:750;transition:filter .15s ease}
+.btn:hover{filter:brightness(.93)}
+.btn-video{background:var(--blue);color:#fff}
+.btn-pdf{background:#fff1df;color:#8a4b08;border:1px solid #f3d3ad}
 footer{background:var(--navy);color:#d7e3f0;text-align:center;padding:22px 15px;font-size:.88rem}
-@media(max-width:520px){.hero{padding:36px 16px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.section-heading span{margin-left:0}.grid{grid-template-columns:1fr}.inside h3{min-height:0}}
-</style></head><body>
-<header class="hero"><div class="hero-inner"><span class="eyebrow">Formación práctica</span><h1>Curso de Excel</h1>
-<p>Aprende Excel paso a paso con vídeos explicativos y apuntes descargables para acompañar tu aprendizaje.</p></div></header>
-<main><section><div class="section-heading"><h2>CONCEPTOS BÁSICOS</h2><span>12 vídeos · 5 apuntes PDF</span></div>
-<div class="grid"><article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=xbzw-I-fNag" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/xbzw-I-fNag/hqdefault.jpg" alt="Miniatura: Entorno de trabajo" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Entorno de trabajo</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=xbzw-I-fNag" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="btn pdf" href="apuntes/entorno-trabajo.pdf" download>↓ Descargar apuntes PDF</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=B5qmvZNXi9g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/B5qmvZNXi9g/hqdefault.jpg" alt="Miniatura: Desplazamiento y selección" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Desplazamiento y selección</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=B5qmvZNXi9g" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="btn pdf" href="apuntes/desplazamiento-seleccion.pdf" download>↓ Descargar apuntes PDF</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=xQLECn6Aod8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/xQLECn6Aod8/hqdefault.jpg" alt="Miniatura: Introducir datos" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Introducir datos</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=xQLECn6Aod8" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=Ku4bwnSjK2w" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/Ku4bwnSjK2w/hqdefault.jpg" alt="Miniatura: Porcentajes" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Porcentajes</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=Ku4bwnSjK2w" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="btn pdf" href="apuntes/porcentajes.pdf" download>↓ Descargar apuntes PDF</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=0JggE-Sf98Q" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/0JggE-Sf98Q/hqdefault.jpg" alt="Miniatura: Formatos I" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Formatos I</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=0JggE-Sf98Q" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=iKfHkIDI4hA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/iKfHkIDI4hA/hqdefault.jpg" alt="Miniatura: Formatos II" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Formatos II</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=iKfHkIDI4hA" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=f1m6Dc1Gqzw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/f1m6Dc1Gqzw/hqdefault.jpg" alt="Miniatura: Referencias I" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Referencias I</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=f1m6Dc1Gqzw" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="btn pdf" href="apuntes/referencias-celda.pdf" download>↓ Descargar apuntes PDF</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=55lfDvTX0ZQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/55lfDvTX0ZQ/hqdefault.jpg" alt="Miniatura: Referencias II" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Referencias II</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=55lfDvTX0ZQ" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=OF0LHB-sa38" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/OF0LHB-sa38/hqdefault.jpg" alt="Miniatura: Referencias III" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Referencias III</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=OF0LHB-sa38" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=8l36FWn1TFA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/8l36FWn1TFA/hqdefault.jpg" alt="Miniatura: Formato condicional I" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Formato condicional I</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=8l36FWn1TFA" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=djU3LBpKirQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/djU3LBpKirQ/hqdefault.jpg" alt="Miniatura: Tablas de Excel" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Tablas de Excel</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=djU3LBpKirQ" target="_blank" rel="noopener">▶ Ver vídeo</a><a class="btn pdf" href="apuntes/tablas-excel.pdf" download>↓ Descargar apuntes PDF</a></div></div>
-</article>
-<article class="card">
-<a class="thumb" href="https://www.youtube.com/watch?v=2LMfJOsD4NU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/2LMfJOsD4NU/hqdefault.jpg" alt="Miniatura: Resaltar toda la fila con formato condicional" loading="lazy"><span>▶</span></a>
-<div class="inside"><h3>Resaltar toda la fila con formato condicional</h3><div class="actions"><a class="btn video" href="https://www.youtube.com/watch?v=2LMfJOsD4NU" target="_blank" rel="noopener">▶ Ver vídeo</a></div></div>
-</article></div></section></main>
-<footer>Curso de Excel · Recursos de aprendizaje</footer></body></html>
+@media(max-width:560px){
+ .hero{padding:36px 16px 32px}
+ .section-heading{align-items:flex-start;flex-direction:column;gap:6px}
+ .section-heading span{margin-left:0}
+ .video-grid{grid-template-columns:1fr}
+ .card-body h3{min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+  <span class="eyebrow">Formación práctica</span>
+  <h1>Curso de Excel</h1>
+  <p>Aprende Excel paso a paso con vídeos explicativos y apuntes descargables para acompañar tu aprendizaje.</p>
+</div></header>
+<main>
+
+    <section class="course-section basics">
+      <div class="section-heading">
+        <h2>CONCEPTOS BÁSICOS</h2>
+        <span>12 vídeos · 5 PDF</span>
+      </div>
+      <div class="video-grid">
+        
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=xbzw-I-fNag" target="_blank" rel="noopener noreferrer" aria-label="Ver Entorno de trabajo">
+              <img src="https://i.ytimg.com/vi/xbzw-I-fNag/hqdefault.jpg" alt="Miniatura: Entorno de trabajo" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Entorno de trabajo</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=xbzw-I-fNag" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/entorno-trabajo.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=B5qmvZNXi9g" target="_blank" rel="noopener noreferrer" aria-label="Ver Desplazamiento y selección">
+              <img src="https://i.ytimg.com/vi/B5qmvZNXi9g/hqdefault.jpg" alt="Miniatura: Desplazamiento y selección" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Desplazamiento y selección</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=B5qmvZNXi9g" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/desplazamiento-seleccion.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=xQLECn6Aod8" target="_blank" rel="noopener noreferrer" aria-label="Ver Introducir datos">
+              <img src="https://i.ytimg.com/vi/xQLECn6Aod8/hqdefault.jpg" alt="Miniatura: Introducir datos" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Introducir datos</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=xQLECn6Aod8" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=Ku4bwnSjK2w" target="_blank" rel="noopener noreferrer" aria-label="Ver Porcentajes">
+              <img src="https://i.ytimg.com/vi/Ku4bwnSjK2w/hqdefault.jpg" alt="Miniatura: Porcentajes" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Porcentajes</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=Ku4bwnSjK2w" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/porcentajes.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=0JggE-Sf98Q" target="_blank" rel="noopener noreferrer" aria-label="Ver Formatos I">
+              <img src="https://i.ytimg.com/vi/0JggE-Sf98Q/hqdefault.jpg" alt="Miniatura: Formatos I" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Formatos I</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=0JggE-Sf98Q" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=iKfHkIDI4hA" target="_blank" rel="noopener noreferrer" aria-label="Ver Formatos II">
+              <img src="https://i.ytimg.com/vi/iKfHkIDI4hA/hqdefault.jpg" alt="Miniatura: Formatos II" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Formatos II</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=iKfHkIDI4hA" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=f1m6Dc1Gqzw" target="_blank" rel="noopener noreferrer" aria-label="Ver Referencias I">
+              <img src="https://i.ytimg.com/vi/f1m6Dc1Gqzw/hqdefault.jpg" alt="Miniatura: Referencias I" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Referencias I</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=f1m6Dc1Gqzw" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/referencias-celda.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=55lfDvTX0ZQ" target="_blank" rel="noopener noreferrer" aria-label="Ver Referencias II">
+              <img src="https://i.ytimg.com/vi/55lfDvTX0ZQ/hqdefault.jpg" alt="Miniatura: Referencias II" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Referencias II</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=55lfDvTX0ZQ" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=OF0LHB-sa38" target="_blank" rel="noopener noreferrer" aria-label="Ver Referencias III">
+              <img src="https://i.ytimg.com/vi/OF0LHB-sa38/hqdefault.jpg" alt="Miniatura: Referencias III" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Referencias III</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=OF0LHB-sa38" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=8l36FWn1TFA" target="_blank" rel="noopener noreferrer" aria-label="Ver Formato condicional I">
+              <img src="https://i.ytimg.com/vi/8l36FWn1TFA/hqdefault.jpg" alt="Miniatura: Formato condicional I" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Formato condicional I</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=8l36FWn1TFA" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=djU3LBpKirQ" target="_blank" rel="noopener noreferrer" aria-label="Ver Tablas de Excel">
+              <img src="https://i.ytimg.com/vi/djU3LBpKirQ/hqdefault.jpg" alt="Miniatura: Tablas de Excel" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Tablas de Excel</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=djU3LBpKirQ" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/tablas-excel.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=aoDFc0lCkyQ" target="_blank" rel="noopener noreferrer" aria-label="Ver Validación de datos I">
+              <img src="https://i.ytimg.com/vi/aoDFc0lCkyQ/hqdefault.jpg" alt="Miniatura: Validación de datos I" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Validación de datos I</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=aoDFc0lCkyQ" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="course-section advanced">
+      <div class="section-heading">
+        <h2>CONCEPTOS AVANZADOS</h2>
+        <span>8 vídeos · 0 PDF</span>
+      </div>
+      <div class="video-grid">
+        
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=ZGYYS55oTTE" target="_blank" rel="noopener noreferrer" aria-label="Ver 10 consejos para ser un usuario avanzado">
+              <img src="https://i.ytimg.com/vi/ZGYYS55oTTE/hqdefault.jpg" alt="Miniatura: 10 consejos para ser un usuario avanzado" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>10 consejos para ser un usuario avanzado</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=ZGYYS55oTTE" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=snYq74mYaPw" target="_blank" rel="noopener noreferrer" aria-label="Ver Otros 10 consejos para ser un usuario avanzado">
+              <img src="https://i.ytimg.com/vi/snYq74mYaPw/hqdefault.jpg" alt="Miniatura: Otros 10 consejos para ser un usuario avanzado" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Otros 10 consejos para ser un usuario avanzado</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=snYq74mYaPw" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=Mw1WTrIvVUU" target="_blank" rel="noopener noreferrer" aria-label="Ver La técnica de la cuña">
+              <img src="https://i.ytimg.com/vi/Mw1WTrIvVUU/hqdefault.jpg" alt="Miniatura: La técnica de la cuña" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>La técnica de la cuña</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=Mw1WTrIvVUU" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=fKqNE12RrB8" target="_blank" rel="noopener noreferrer" aria-label="Ver Formato condicional II">
+              <img src="https://i.ytimg.com/vi/fKqNE12RrB8/hqdefault.jpg" alt="Miniatura: Formato condicional II" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Formato condicional II</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=fKqNE12RrB8" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=2LMfJOsD4NU" target="_blank" rel="noopener noreferrer" aria-label="Ver Resaltar toda la fila con formato condicional">
+              <img src="https://i.ytimg.com/vi/2LMfJOsD4NU/hqdefault.jpg" alt="Miniatura: Resaltar toda la fila con formato condicional" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Resaltar toda la fila con formato condicional</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=2LMfJOsD4NU" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=IjgD4LRKQ0w" target="_blank" rel="noopener noreferrer" aria-label="Ver Validación de datos II">
+              <img src="https://i.ytimg.com/vi/IjgD4LRKQ0w/hqdefault.jpg" alt="Miniatura: Validación de datos II" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Validación de datos II</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=IjgD4LRKQ0w" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=hXK_XNesRyE" target="_blank" rel="noopener noreferrer" aria-label="Ver Tablas de Excel II">
+              <img src="https://i.ytimg.com/vi/hXK_XNesRyE/hqdefault.jpg" alt="Miniatura: Tablas de Excel II" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Tablas de Excel II</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=hXK_XNesRyE" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=gLYfxbpKyok" target="_blank" rel="noopener noreferrer" aria-label="Ver Formatos personalizados">
+              <img src="https://i.ytimg.com/vi/gLYfxbpKyok/hqdefault.jpg" alt="Miniatura: Formatos personalizados" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Formatos personalizados</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=gLYfxbpKyok" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+
+    <section class="course-section functions">
+      <div class="section-heading">
+        <h2>FUNCIONES</h2>
+        <span>11 vídeos · 4 PDF</span>
+      </div>
+      <div class="video-grid">
+        
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=1zRt1BUgIWM" target="_blank" rel="noopener noreferrer" aria-label="Ver Funciones">
+              <img src="https://i.ytimg.com/vi/1zRt1BUgIWM/hqdefault.jpg" alt="Miniatura: Funciones" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Funciones</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=1zRt1BUgIWM" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/funciones-excel.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=_XTxYSl00AM" target="_blank" rel="noopener noreferrer" aria-label="Ver Funciones esenciales">
+              <img src="https://i.ytimg.com/vi/_XTxYSl00AM/hqdefault.jpg" alt="Miniatura: Funciones esenciales" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Funciones esenciales</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=_XTxYSl00AM" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=KE3UREMcwt4" target="_blank" rel="noopener noreferrer" aria-label="Ver MAX y MIN">
+              <img src="https://i.ytimg.com/vi/KE3UREMcwt4/hqdefault.jpg" alt="Miniatura: MAX y MIN" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>MAX y MIN</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=KE3UREMcwt4" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=-tEQsScXuG0" target="_blank" rel="noopener noreferrer" aria-label="Ver Funciones para contar">
+              <img src="https://i.ytimg.com/vi/-tEQsScXuG0/hqdefault.jpg" alt="Miniatura: Funciones para contar" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Funciones para contar</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=-tEQsScXuG0" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/funciones-contar-sumar.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=Dh_d_Nmky-0" target="_blank" rel="noopener noreferrer" aria-label="Ver Función SI I">
+              <img src="https://i.ytimg.com/vi/Dh_d_Nmky-0/hqdefault.jpg" alt="Miniatura: Función SI I" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función SI I</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=Dh_d_Nmky-0" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/funcion-si.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=Olw6tq6CpAQ" target="_blank" rel="noopener noreferrer" aria-label="Ver Función SI con opciones">
+              <img src="https://i.ytimg.com/vi/Olw6tq6CpAQ/hqdefault.jpg" alt="Miniatura: Función SI con opciones" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función SI con opciones</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=Olw6tq6CpAQ" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=Ua2gMyITt4g" target="_blank" rel="noopener noreferrer" aria-label="Ver Función SI.CONJUNTO">
+              <img src="https://i.ytimg.com/vi/Ua2gMyITt4g/hqdefault.jpg" alt="Miniatura: Función SI.CONJUNTO" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función SI.CONJUNTO</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=Ua2gMyITt4g" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=FF12ujlGuRY" target="_blank" rel="noopener noreferrer" aria-label="Ver Función BUSCARV">
+              <img src="https://i.ytimg.com/vi/FF12ujlGuRY/hqdefault.jpg" alt="Miniatura: Función BUSCARV" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función BUSCARV</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=FF12ujlGuRY" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                <a class="btn btn-pdf" href="apuntes/funcion-buscarv.pdf" download>↓ Descargar PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=taC4KRZdcb8" target="_blank" rel="noopener noreferrer" aria-label="Ver Función BUSCARV, INDICE y COINCIDIR">
+              <img src="https://i.ytimg.com/vi/taC4KRZdcb8/hqdefault.jpg" alt="Miniatura: Función BUSCARV, INDICE y COINCIDIR" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función BUSCARV, INDICE y COINCIDIR</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=taC4KRZdcb8" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="video-card">
+            <a class="thumbnail" href="https://www.youtube.com/watch?v=y5Y40cV6kwg" target="_blank" rel="noopener noreferrer" aria-label="Ver Función BUSCARX">
+              <img src="https://i.ytimg.com/vi/y5Y40cV6kwg/hqdefault.jpg" alt="Miniatura: Función BUSCARX" loading="lazy">
+              <span class="play">▶</span>
+            </a>
+            <div class="card-body">
+              <h3>Función BUSCARX</h3>
+              <div class="actions">
+                <a class="btn btn-video" href="https://www.youtube.com/watch?v=y5Y40cV6kwg" target="_blank" rel="noopener noreferrer">▶ Ver vídeo</a>
+                
+              </div>
+            </div>
+          </article>
+      </div>
+    </section>
+</main>
+<footer>Curso de Excel · Recursos de aprendizaje</footer>
+</body>
+</html>
